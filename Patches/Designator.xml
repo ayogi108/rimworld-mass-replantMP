@@ -9,7 +9,7 @@
 					/Defs/DesignationCategoryDef[defName="Orders"]/specialDesignatorClasses
 				</xpath>
 				<value>
-					<li>Replace_Stuff_Compatibility.Designator.BatchReplant</li>
+					<li>Mass_Replant.Designator.BatchReplant</li>
 				</value>
 			</li>
 		</operations>

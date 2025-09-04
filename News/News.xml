@@ -12,4 +12,12 @@
 - Update for 1.4
         </content>
     </HugsLib.UpdateFeatureDef>
+    
+    <HugsLib.UpdateFeatureDef ParentName="UpdateFeatureBase">
+        <defName>Mass_Replant_1_1_1</defName>
+        <assemblyVersion>1.1.1</assemblyVersion>
+        <content>
+            - Update for 1.5
+        </content>
+    </HugsLib.UpdateFeatureDef>
 </Defs>

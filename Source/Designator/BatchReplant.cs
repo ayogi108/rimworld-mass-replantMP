@@ -44,9 +44,13 @@ public class BatchReplant : Verse.Designator
 
     public override void DesignateMultiCell(IEnumerable<IntVec3> cells)
     {
-        var trees = this.Map.spawnedThings.ToList().FindAll(thing =>
-            thing.def.defName == "MinifiedTree" &&
-            !Map.listerBuildings.TryGetReinstallBlueprint(thing.GetInnerIfMinified(), out _));
+        var trees = this.Map.spawnedThings
+     .OfType<MinifiedTree>()
+     .Where(tree => !Map.listerBuildings.TryGetReinstallBlueprint(tree.GetInnerIfMinified(), out _))
+     // MP: pick source trees in a stable order so each client assigns the same tree to the same cell.
+     .OrderBy(tree => tree.thingIDNumber)
+     .ToList();
+
         bool somethingSucceeded = false;
         bool flag = false;
         foreach (IntVec3 cell in cells)
@@ -54,9 +58,9 @@ public class BatchReplant : Verse.Designator
             if (trees.Count == 0) break;
 
             if (!this.CanDesignateCell(cell).Accepted) continue;
-            var tree = trees.First() as MinifiedTree;
-            if (tree == null) break;
 
+            // MP: consume trees from the same deterministic list order on every client.
+            var tree = trees[0];
             trees.RemoveAt(0);
 
             GenConstruct.PlaceBlueprintForInstall(tree, cell, this.Map, tree.Rotation, Faction.OfPlayer);

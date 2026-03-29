@@ -1,2 +1,8 @@
-﻿.idea/
-Source/obj
+﻿.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.tmp
+Thumbs.db
+Desktop.ini
